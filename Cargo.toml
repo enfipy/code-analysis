@@ -1,0 +1,39 @@
+[package]
+name = "code-analysis"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "code_analysis"
+path = "src/lib.rs"
+
+[[bin]]
+name = "code-analysis"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.0", features = ["derive"] }
+rust-code-analysis = { git = "https://github.com/mozilla/rust-code-analysis", rev = "2dfadaed220ff488054d14ab77a47a4665fc85d7" }
+serde = "1.0"
+serde_json = "1.0"
+walkdir = "2"
+axum = { version = "0.8" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "fs"] }
+tower-http = { version = "0.6", features = ["fs"] }
+open = "5"
+tower = "0.5"
+dirs = "6"
+globset = "0.4"
+tempdir = "0.3"
+
+[profile.release]
+opt-level = 3
+debug = false
+rpath = false
+lto = true
+debug-assertions = false
+codegen-units = 1
+panic = "unwind"
+incremental = false
+overflow-checks = false
+strip = "debuginfo"
